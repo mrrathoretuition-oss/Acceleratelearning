@@ -1,12 +1,12 @@
 # Going live: step-by-step setup (about 15–20 minutes)
 
 Everything is free to start. You only need a web browser. Keep this page open and work down it.
-Keys you create are secret: paste them only into Vercel (step 4), never into chat or email.
+Keys you create are secret: paste them only into Netlify (step 4), never into chat or email.
 
 ## 1. GitHub (where the code lives)
 1. Go to https://github.com/new
-2. Repository name: `accelerate-learning-prospectus`. Choose **Private**. Leave everything else unticked. Click **Create repository**.
-3. Make sure Claude can access it: https://github.com/apps/claude/installations/select_target → your account → **Only select repositories** → add `accelerate-learning-prospectus` → Save.
+2. Repository name: `acceleratelearning`. Choose **Private**. Leave everything else unticked. Click **Create repository**.
+3. Make sure Claude can access it: https://github.com/apps/claude/installations/select_target → your account → **Only select repositories** → add `acceleratelearning` → Save.
 4. Tell Claude it's done. Claude uploads the code.
 
 ## 2. Supabase (the secure database that stores registrations)
@@ -21,27 +21,28 @@ Registrations are saved even without this; emails just won't send until it's set
 2. **Domains → Add domain** → `accelerate-learning.co.uk`. Add the DNS records it shows at wherever your domain is managed, then click **Verify**.
 3. **API Keys → Create API key** (Sending access). Copy it for step 4.
 
-## 4. Vercel (puts the site on the internet)
-1. Sign up at https://vercel.com with **Continue with GitHub**.
-2. **Add New → Project** → import `accelerate-learning-prospectus`.
-3. Open **Environment Variables** and add each of these (name on the left, value on the right):
+## 4. Netlify (puts the site on the internet, free plan allows business use)
+1. Sign up at https://app.netlify.com/signup with **GitHub**.
+2. **Add new project → Import an existing project → GitHub** → pick `acceleratelearning`. Netlify detects Next.js by itself; leave the build settings as they are.
+3. Before deploying, click **Add environment variables** (or later: **Project configuration → Environment variables**) and add each of these (name on the left, value on the right):
 
 | Name | Value |
 |---|---|
 | `SUPABASE_URL` | Project URL from Supabase |
-| `SUPABASE_SERVICE_ROLE_KEY` | service_role key from Supabase |
+| `SUPABASE_SERVICE_ROLE_KEY` | service_role (secret) key from Supabase |
 | `ADMIN_PASSWORD` | a strong password you'll use to open the admin page |
-| `ADMIN_SESSION_SECRET` | any long random text, at least 32 characters (e.g. from https://www.random.org/strings/ or a password manager) |
+| `ADMIN_SESSION_SECRET` | any long random text, at least 32 characters (a password manager can generate one) |
 | `ADMIN_NOTIFICATION_EMAIL` | info@accelerate-learning.co.uk |
 | `EMAIL_REPLY_TO` | info@accelerate-learning.co.uk |
 | `RESEND_API_KEY` | from Resend (skip if not done yet) |
 | `EMAIL_FROM` | `Accelerate Learning <programmes@accelerate-learning.co.uk>` (only after the domain is verified in Resend) |
 | `SITE_URL` | your site address, e.g. `https://programmes.accelerate-learning.co.uk` (add after step 5 if unsure) |
 
-4. Click **Deploy**. After a minute you get a link like `accelerate-learning-prospectus.vercel.app`.
+4. Click **Deploy**. After a couple of minutes you get a link like `something.netlify.app`. You can rename it under **Project configuration → Change project name**.
+5. If you add or change a variable later: **Deploys → Trigger deploy → Deploy project** so it takes effect.
 
 ## 5. Your own web address (optional)
-In Vercel → Project → **Settings → Domains** → add e.g. `programmes.accelerate-learning.co.uk` and add the DNS record it shows. Then set `SITE_URL` to that address and redeploy.
+In Netlify → **Domain management → Add a domain** → e.g. `programmes.accelerate-learning.co.uk`, and add the DNS record it shows where your domain is managed. Then set `SITE_URL` to that address and redeploy.
 
 ## 6. Check it works
 1. Open the site, choose a programme, and submit a test registration.

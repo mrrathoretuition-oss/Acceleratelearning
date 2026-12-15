@@ -44,7 +44,7 @@ Back/next controls sit in a sticky bottom bar; completed steps can be revisited 
 
 ## 4. Technology and architecture
 
-- **Next.js 16** (App Router, TypeScript, React 19), plain CSS. Hosts well on **Vercel**.
+- **Next.js 16** (App Router, TypeScript, React 19), plain CSS. Hosts on **Netlify** (free plan allows commercial use).
 - **Zod** schema shared by the browser and the server (`src/lib/registration-schema.ts`); the server re-validates everything.
 - **Supabase** via its REST API with the service-role key, server-side only (`src/lib/store.ts`).
 - **Resend** HTTP API for email (`src/lib/email.ts`).
@@ -78,21 +78,21 @@ tests/                      end-to-end and API/admin tests
 | Resend (+ verified sending domain) | Admin alert and parent confirmation emails | Code ready, account not connected |
 | Calendly | Book a Call | Connected: calendly.com/accelerate-learning-info/learn. Shown with a note that parents speak to Sundeep (founder, first-class Master of Chemistry) |
 | Privacy notice | Consent step and footer | Built-in DRAFT notice (`src/components/PrivacyNotice.tsx`, also at `/privacy`). Fill in legal name, data region, retention and partner sharing in `site.privacy`, review, then set `isDraft: false` |
-| Hosting (Vercel suggested) | Public launch | Not deployed |
+| Hosting (Netlify) | Public launch | Not deployed |
 | Stripe | Weekly subscriptions after enrolment | Future phase, not built |
 
 ## 7. Configuration
 
 1. **Supabase**: create a project (UK/EU region recommended), open SQL editor, run `supabase/schema.sql`. Copy the Project URL and the `service_role` key.
 2. **Resend**: create an account, verify your sending domain, create an API key.
-3. **Environment variables**: copy `.env.example` to `.env.local` (local) or add them in Vercel → Settings → Environment Variables:
+3. **Environment variables**: copy `.env.example` to `.env.local` (local) or add them in Netlify → Project configuration → Environment variables:
    - `SITE_URL`, `NEXT_PUBLIC_BOOKING_URL`, `NEXT_PUBLIC_PRIVACY_URL`
    - `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`
    - `RESEND_API_KEY`, `EMAIL_FROM`, `ADMIN_NOTIFICATION_EMAIL`, optional `EMAIL_REPLY_TO`
    - `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET` (`openssl rand -hex 32`)
 4. **Content**: edit `src/config/programmes.ts` (pathways, descriptions, options) and `src/config/site.ts` (partner logo, policy wording). Prices must not change without approval.
 5. **Run locally**: `npm install`, then `npm run dev` → http://localhost:3000. For a demo without Supabase set `STORAGE_DRIVER=file` (saves to `.data/`, local demos only).
-6. **Deploy**: push to GitHub, import into Vercel, add the env vars, deploy.
+6. **Deploy**: push to GitHub, import into Netlify, add the env vars, deploy (see SETUP.md).
 
 If storage isn't configured in production, the form tells parents online registration isn't open yet and that their details were **not** saved. It never pretends.
 

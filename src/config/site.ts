@@ -47,6 +47,9 @@ export const site = {
     name: "Sundeep",
     role: "Founder, Accelerate Learning",
     photo: "/brand/founder-sundeep.jpg" as string | null, // from book.accelerate-learning.co.uk
+    /** Real photo of Sundeep teaching (screen cropped out). Set to null to hide. */
+    teachingPhoto: "/brand/founder-teaching.jpg" as string | null,
+    teachingCaption: "Sundeep teaching an A-level Chemistry session",
     // Wording supplied by Sundeep (15 Dec 2026).
     credentials: [
       "First-class Master's in Chemistry with Mathematics",

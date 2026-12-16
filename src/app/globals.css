@@ -415,3 +415,24 @@ main:focus { outline: none; }
 .btn-light:hover { background: var(--teal-soft); }
 .call-alt { background: var(--band); border-radius: 10px; padding: 10px 12px; font-size: 0.95rem; }
 .call-alt a { font-weight: 700; }
+
+/* Results gallery and teaching photo */
+.results { margin-top: 48px; }
+.results h2 { margin: 0 0 16px; }
+.result-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 260px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 16px; }
+.result { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; scroll-snap-align: start; display: flex; flex-direction: column; box-shadow: 0 1px 2px rgba(33,42,55,.05); }
+.result a { display: block; background: var(--band); aspect-ratio: 4 / 5; overflow: hidden; }
+.result img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.result figcaption { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 2px; }
+.result figcaption strong { color: var(--ink); font-size: 0.98rem; line-height: 1.3; }
+.result figcaption span { color: var(--muted); font-size: 0.9rem; }
+.teaching-photo { margin: 32px 0 0; display: grid; grid-template-columns: minmax(0, 1fr); border-radius: 18px; overflow: hidden; background: var(--hero, #212A37); color: #fff; }
+.teaching-photo img { width: 100%; height: 300px; object-fit: cover; object-position: center 20%; display: block; }
+.teaching-photo figcaption { padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 4px; }
+.teaching-photo figcaption strong { font-family: var(--font-display-face), system-ui, sans-serif; font-size: 1.15rem; }
+.teaching-photo figcaption span { opacity: .85; }
+@media (min-width: 760px) {
+  .teaching-photo { grid-template-columns: 1.1fr 1fr; align-items: center; }
+  .teaching-photo img { height: 340px; }
+  .teaching-photo figcaption { padding: 28px; }
+}

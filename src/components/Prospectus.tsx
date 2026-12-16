@@ -26,6 +26,8 @@ import RegisterFlow from "./RegisterFlow";
 import BookCallButton from "./BookCallButton";
 import Partnership from "./Partnership";
 import Reviews from "./Reviews";
+import Results from "./Results";
+import { results, resultsFor } from "@/config/results";
 import PrivacyLink from "./PrivacyLink";
 
 const steps = ["Welcome", "Level", "Programme", "Overview", "Pathway", "Teaching", "Pricing"] as const;
@@ -210,6 +212,8 @@ export default function Prospectus({ storage }: Props) {
                 <p className="small-print">Registering takes about three minutes and needs no payment. A call is a short chat with Sundeep. Places are confirmed after an initial conversation and assessment.</p>
               </aside>
             </div>
+            {programme.id === "alevel-chemistry" && <TeachingPhoto />}
+            <Results items={resultsFor(programme.id)} heading="Recent results from our students" />
             {reviewsFor(programme.id).length > 0 && (
               <Reviews items={reviewsFor(programme.id)} heading={`What students and parents say about our ${programme.shortTitle.replace(/^A-level |^GCSE /, "")} teaching`} />
             )}
@@ -418,6 +422,7 @@ function Welcome({ onStart }: { onStart: () => void }) {
             </p>
           </div>
         </div>
+        <TeachingPhoto />
         <div className="welcome-programmes">
           <h2 className="h-sm">Three specialist programmes</h2>
           <ul>
@@ -432,6 +437,7 @@ function Welcome({ onStart }: { onStart: () => void }) {
             Find the right programme <ArrowRight size={18} aria-hidden="true" />
           </button>
         </div>
+        <Results items={results} heading="Results day 2026: real results from our students" />
         <Reviews items={generalReviews} heading="What students and parents say" />
         <div id="speak" className="speak card">
           <span className="about-icon" aria-hidden="true"><MessageCircle /></span>
@@ -453,6 +459,21 @@ function Welcome({ onStart }: { onStart: () => void }) {
         </div>
       </section>
     </>
+  );
+}
+
+function TeachingPhoto() {
+  const f = site.founder;
+  if (!f.teachingPhoto) return null;
+  return (
+    <figure className="teaching-photo">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={f.teachingPhoto} alt={f.teachingCaption} width={392} height={610} loading="lazy" />
+      <figcaption>
+        <strong>Meet Sundeep, our founder</strong>
+        <span>{f.teachingCaption}.</span>
+      </figcaption>
+    </figure>
   );
 }
 

@@ -1,12 +1,14 @@
 // Builds a single self-contained HTML preview of the prospectus (no backend).
 import { build } from "esbuild";
-import { readFileSync, writeFileSync, mkdirSync } from "fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "fs";
 const logo = "data:image/png;base64," + readFileSync("public/brand/accelerate-learning-logo.png").toString("base64");
 const partner = "data:image/png;base64," + readFileSync("public/brand/sikh-warrior-project-logo.png").toString("base64");
 const founder = "data:image/jpeg;base64," + readFileSync("public/brand/founder-sundeep.jpg").toString("base64");
+const teaching = "data:image/jpeg;base64," + readFileSync("public/brand/founder-teaching.jpg").toString("base64");
+const resultImgs = Object.fromEntries(readdirSync("public/results").map((f) => ["/results/" + f, "data:image/webp;base64," + readFileSync("public/results/" + f).toString("base64")]));
 const r = await build({
   entryPoints: ["preview/entry.tsx"], bundle: true, minify: true, write: false, format: "iife", jsx: "automatic",
-  define: { "process.env.NODE_ENV": '"production"', "process.env.NEXT_PUBLIC_BOOKING_URL": "undefined", "process.env.NEXT_PUBLIC_PRIVACY_URL": "undefined", LOGO_DATA_URI: JSON.stringify(logo), PARTNER_LOGO_DATA_URI: JSON.stringify(partner), FOUNDER_DATA_URI: JSON.stringify(founder) },
+  define: { "process.env.NODE_ENV": '"production"', "process.env.NEXT_PUBLIC_BOOKING_URL": "undefined", "process.env.NEXT_PUBLIC_PRIVACY_URL": "undefined", LOGO_DATA_URI: JSON.stringify(logo), PARTNER_LOGO_DATA_URI: JSON.stringify(partner), FOUNDER_DATA_URI: JSON.stringify(founder), TEACHING_DATA_URI: JSON.stringify(teaching), RESULT_DATA_URIS: JSON.stringify(resultImgs) },
 });
 const js = r.outputFiles[0].text.replace(/<\/script/gi, "<\\/script");
 const css = ':root{--font-body:"Source Sans 3";--font-display-face:"Bricolage Grotesque"}\n' + readFileSync("src/app/globals.css", "utf8");

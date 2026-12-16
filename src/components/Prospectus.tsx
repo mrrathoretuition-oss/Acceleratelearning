@@ -316,7 +316,7 @@ export default function Prospectus({ storage }: Props) {
       </main>
 
       {screen > 0 && (
-        <div className="actionbar">
+        <div className={`actionbar ${storage === "netlify" ? "host-badge" : ""}`}>
           <div className="actionbar-inner">
             <button className="btn btn-outline btn-icon" onClick={() => goTo(screen - 1)} aria-label="Back">
               <ArrowLeft size={20} aria-hidden="true" />

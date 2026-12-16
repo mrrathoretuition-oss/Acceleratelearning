@@ -450,3 +450,5 @@ main:focus { outline: none; }
 .places-track { height: 8px; border-radius: 999px; background: var(--band); overflow: hidden; border: 1px solid var(--line); }
 .places-track span { display: block; height: 100%; border-radius: 999px; background: var(--accent, var(--teal)); }
 .partner-why { margin-top: 10px; font-size: .95rem; }
+/* Keep the buttons clear of Netlify's "Powered by Netlify" badge (bottom-right). Harmless if the badge is turned off. */
+.actionbar.host-badge { padding-bottom: calc(62px + env(safe-area-inset-bottom)); }

@@ -470,8 +470,10 @@ function TeachingPhoto() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={f.teachingPhoto} alt={f.teachingCaption} width={864} height={700} loading="lazy" />
       <figcaption>
-        <strong>Meet Sundeep, our founder</strong>
-        <span>{f.teachingCaption}.</span>
+        <span className="tp-kicker">Meet the founder</span>
+        <strong className="tp-name">{f.name}</strong>
+        <span className="tp-role">{f.role} · {f.teachingCaption.replace(/^Sundeep /, "Pictured ")}</span>
+        <ul className="tp-creds">{f.credentials.map((c) => <li key={c}>{c}</li>)}</ul>
       </figcaption>
     </figure>
   );

@@ -441,3 +441,11 @@ main:focus { outline: none; }
   .teaching-photo figcaption { margin: 0 0 0 -40px; padding: 36px 36px 36px 0; justify-content: center; }
   .tp-name { font-size: 2.3rem; }
 }
+
+/* Places filled */
+.places { margin: 14px 0; }
+.places-label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 0 6px; font-size: .92rem; }
+.places-label strong { color: var(--accent-ink, var(--ink)); }
+.places-label span { color: var(--muted); font-size: .8rem; }
+.places-track { height: 8px; border-radius: 999px; background: var(--band); overflow: hidden; border: 1px solid var(--line); }
+.places-track span { display: block; height: 100%; border-radius: 999px; background: var(--accent, var(--teal)); }

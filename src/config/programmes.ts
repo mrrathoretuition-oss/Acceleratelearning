@@ -31,6 +31,8 @@ export type Programme = {
   title: string;
   shortTitle: string;
   pricePerWeek: number; // GBP, whole pounds
+  /** Share of places already filled, 0–100, as given by Sundeep. null hides the bar. Keep this accurate. */
+  placesFilledPercent: number | null;
   duration: string;
   delivery: string;
   frequency: string;
@@ -64,6 +66,7 @@ export const programmes: Programme[] = [
     title: "GCSE Mathematics Grade 7–9 Programme",
     shortTitle: "GCSE Mathematics",
     pricePerWeek: 18,
+    placesFilledPercent: 40,
     duration: "January–June 2027",
     delivery: "Live online teaching",
     frequency: "One scheduled session per week",
@@ -262,6 +265,7 @@ export const programmes: Programme[] = [
     title: "A-level Mathematics A/A* Programme",
     shortTitle: "A-level Mathematics",
     pricePerWeek: 22,
+    placesFilledPercent: 50,
     duration: "January–June 2027",
     delivery: "Live online teaching",
     frequency: "One scheduled session per week",
@@ -447,6 +451,7 @@ export const programmes: Programme[] = [
     title: "A-level Chemistry A/A* Programme",
     shortTitle: "A-level Chemistry",
     pricePerWeek: 22,
+    placesFilledPercent: 40,
     duration: "January–June 2027",
     delivery: "Live online teaching",
     frequency: "One scheduled session per week",

@@ -43,6 +43,9 @@ export const site = {
 
   // Who parents speak to when they book a call. Wording taken from
   // book.accelerate-learning.co.uk; confirmed for use by Sundeep (15 Dec 2026).
+  /** Date the "places filled" figures in programmes.ts were last updated. */
+  placesUpdated: "16 December 2026",
+
   founder: {
     name: "Sundeep",
     role: "Founder, Accelerate Learning",

@@ -170,6 +170,7 @@ export default function Prospectus({ storage }: Props) {
                   <p>{p.summary}</p>
                   <p className="prog-outcome"><span>Aim</span>{p.outcome}</p>
                   <Facts p={p} />
+                  <PlacesBar p={p} />
                   <button className="btn btn-primary btn-block" onClick={() => chooseProgramme(p.id)}>
                     Explore Programme <ArrowRight size={18} aria-hidden="true" />
                   </button>
@@ -204,6 +205,7 @@ export default function Prospectus({ storage }: Props) {
               <aside className="register-panel">
                 <p className="register-price"><strong>£{programme.pricePerWeek}</strong> per week</p>
                 <Facts p={programme} />
+                <PlacesBar p={programme} />
                 <p className="choice-label">Two ways to take the next step:</p>
                 <button className="btn btn-accent btn-block btn-lg" onClick={() => setRegisterOpen(true)}>
                   Register Your Interest
@@ -513,6 +515,19 @@ function Heading({ step, title, lede }: { step: number; title: string; lede?: st
       <p className="kicker">Step {step} of {steps.length}</p>
       <h1 className="h-page">{title}</h1>
       {lede && <p className="section-lede">{lede}</p>}
+    </div>
+  );
+}
+
+function PlacesBar({ p }: { p: Programme }) {
+  const pct = p.placesFilledPercent;
+  if (pct == null) return null;
+  return (
+    <div className="places">
+      <p className="places-label"><strong>{pct}% of places filled</strong><span>Updated {site.placesUpdated}</span></p>
+      <div className="places-track" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={`${pct}% of places filled`}>
+        <span style={{ width: `${pct}%` }} />
+      </div>
     </div>
   );
 }

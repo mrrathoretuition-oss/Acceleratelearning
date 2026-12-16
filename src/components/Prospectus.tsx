@@ -468,7 +468,7 @@ function TeachingPhoto() {
   return (
     <figure className="teaching-photo">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={f.teachingPhoto} alt={f.teachingCaption} width={392} height={610} loading="lazy" />
+      <img src={f.teachingPhoto} alt={f.teachingCaption} width={864} height={700} loading="lazy" />
       <figcaption>
         <strong>Meet Sundeep, our founder</strong>
         <span>{f.teachingCaption}.</span>

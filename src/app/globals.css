@@ -449,3 +449,4 @@ main:focus { outline: none; }
 .places-label span { color: var(--muted); font-size: .8rem; }
 .places-track { height: 8px; border-radius: 999px; background: var(--band); overflow: hidden; border: 1px solid var(--line); }
 .places-track span { display: block; height: 100%; border-radius: 999px; background: var(--accent, var(--teal)); }
+.partner-why { margin-top: 10px; font-size: .95rem; }

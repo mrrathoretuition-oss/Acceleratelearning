@@ -422,6 +422,10 @@ function Welcome({ onStart }: { onStart: () => void }) {
               <strong>Sikh Warrior Project</strong> is supporting this initiative and helping to connect families with these
               educational opportunities.
             </p>
+            <p className="partner-why">
+              We&apos;ve partnered with Sikh Warrior Project to bring specialist tuition to more families in our community.{" "}
+              <strong>Open to all students.</strong>
+            </p>
           </div>
         </div>
         <TeachingPhoto />

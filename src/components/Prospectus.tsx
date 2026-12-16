@@ -524,7 +524,7 @@ function PlacesBar({ p }: { p: Programme }) {
   if (pct == null) return null;
   return (
     <div className="places">
-      <p className="places-label"><strong>{pct}% of places filled</strong><span>Updated {site.placesUpdated}</span></p>
+      <p className="places-label"><strong>{pct}% of places filled</strong></p>
       <div className="places-track" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={`${pct}% of places filled`}>
         <span style={{ width: `${pct}%` }} />
       </div>

@@ -30,7 +30,7 @@ import PrivacyLink from "./PrivacyLink";
 
 const steps = ["Welcome", "Level", "Programme", "Overview", "Pathway", "Teaching", "Pricing"] as const;
 
-type Props = { storage: "supabase" | "file" | "preview" | null };
+type Props = { storage: "supabase" | "file" | "netlify" | "preview" | null };
 
 export default function Prospectus({ storage }: Props) {
   const [screen, setScreen] = useState(0);
@@ -358,6 +358,7 @@ export default function Prospectus({ storage }: Props) {
           initialProgrammeId={programmeId}
           available={storage !== null}
           preview={storage === "preview"}
+          netlify={storage === "netlify"}
           onProgrammeChange={(id) => {
             setProgrammeId(id);
             setStage(programmes.find((p) => p.id === id)!.stage);

@@ -1,56 +1,35 @@
-# Going live: step-by-step setup (about 15–20 minutes)
+# Going live: simple setup (about 5 minutes)
 
-Everything is free to start. You only need a web browser. Keep this page open and work down it.
-Keys you create are secret: paste them only into Netlify (step 4), never into chat or email.
+The site runs on Netlify's free plan, and registrations are saved by **Netlify Forms**.
+No database, keys or passwords are needed.
 
-## 1. GitHub (where the code lives)
-1. Go to https://github.com/new
-2. Repository name: `acceleratelearning`. Choose **Private**. Leave everything else unticked. Click **Create repository**.
-3. Make sure Claude can access it: https://github.com/apps/claude/installations/select_target → your account → **Only select repositories** → add `acceleratelearning` → Save.
-4. Tell Claude it's done. Claude uploads the code.
+## 1. Switch on form saving (once)
+1. In Netlify, open the project → **Forms** (left menu).
+2. Click **Enable form detection**.
+3. Go to **Deploys → Trigger deploy → Deploy project**, and wait until it says **Published**.
+4. Back in **Forms**, you should now see a form called **register-interest**.
 
-## 2. Supabase (the secure database that stores registrations)
-1. Sign up at https://supabase.com (use "Continue with GitHub").
-2. **New project**. Name: `accelerate-learning`. Set a strong database password (save it in your password manager). Region: **London (eu-west-2)**. Create.
-3. When it's ready, open **SQL Editor** → **New query**. Open the file `supabase/schema.sql` from the GitHub repo, copy all of it, paste it in, click **Run**. You should see "Success".
-4. Open **Project Settings → API** (or **Data API**). Keep this tab open: you need the **Project URL** and the **service_role** secret key in step 4.
+## 2. Get an email for every registration
+1. **Project configuration → Notifications → Emails and webhooks → Form submission notifications**.
+2. **Add notification → Email notification**.
+3. Event: **New form submission**. Email: `info@accelerate-learning.co.uk`. Form: **register-interest**. Save.
 
-## 3. Resend (sends the confirmation and alert emails), optional on day one
-Registrations are saved even without this; emails just won't send until it's set up.
-1. Sign up at https://resend.com.
-2. **Domains → Add domain** → `accelerate-learning.co.uk`. Add the DNS records it shows at wherever your domain is managed, then click **Verify**.
-3. **API Keys → Create API key** (Sending access). Copy it for step 4.
+## 3. Test it
+1. Open the site, choose a programme, click **Register Your Interest**, and submit a test.
+2. In Netlify → **Forms → register-interest** you'll see the submission, with every answer.
+3. You can download all registrations as a spreadsheet (CSV) from that page, and delete test entries there.
 
-## 4. Netlify (puts the site on the internet, free plan allows business use)
-1. Sign up at https://app.netlify.com/signup with **GitHub**.
-2. **Add new project → Import an existing project → GitHub** → pick `acceleratelearning`. Netlify detects Next.js by itself; leave the build settings as they are.
-3. Before deploying, click **Add environment variables** (or later: **Project configuration → Environment variables**) and add each of these (name on the left, value on the right):
-
-| Name | Value |
-|---|---|
-| `SUPABASE_URL` | Project URL from Supabase |
-| `SUPABASE_SERVICE_ROLE_KEY` | service_role (secret) key from Supabase |
-| `ADMIN_PASSWORD` | a strong password you'll use to open the admin page |
-| `ADMIN_SESSION_SECRET` | any long random text, at least 32 characters (a password manager can generate one) |
-| `ADMIN_NOTIFICATION_EMAIL` | info@accelerate-learning.co.uk |
-| `EMAIL_REPLY_TO` | info@accelerate-learning.co.uk |
-| `RESEND_API_KEY` | from Resend (skip if not done yet) |
-| `EMAIL_FROM` | `Accelerate Learning <programmes@accelerate-learning.co.uk>` (only after the domain is verified in Resend) |
-| `SITE_URL` | your site address, e.g. `https://programmes.accelerate-learning.co.uk` (add after step 5 if unsure) |
-
-4. Click **Deploy**. After a couple of minutes you get a link like `something.netlify.app`. You can rename it under **Project configuration → Change project name**.
-5. If you add or change a variable later: **Deploys → Trigger deploy → Deploy project** so it takes effect.
-
-## 5. Your own web address (optional)
-In Netlify → **Domain management → Add a domain** → e.g. `programmes.accelerate-learning.co.uk`, and add the DNS record it shows where your domain is managed. Then set `SITE_URL` to that address and redeploy.
-
-## 6. Check it works
-1. Open the site, choose a programme, and submit a test registration.
-2. Open `<your site>/admin`, sign in with `ADMIN_PASSWORD`, and check the test registration is there.
-3. If Resend is set up, check the alert arrived at info@ and the confirmation at the test email.
-4. Change the test registration's status to "Not proceeding" (or delete it in Supabase → Table Editor).
+## Good to know
+- Netlify's free plan includes a monthly allowance of form submissions; check **Usage** in Netlify if you get a lot of registrations.
+- Parents see a thank-you screen with a reference number. They don't get an automatic email; you reply yourself.
+- Track each family's status (contacted, assessed, enrolled…) in the downloaded spreadsheet or your usual system.
+- If the form ever fails to save, parents are told clearly and offered Book a Call. Nothing is faked.
+- Netlify stores the submissions (on servers that may be outside the UK). Mention Netlify in your privacy notice.
 
 ## Before you share the link with parents
-- Fill in the privacy notice gaps in `src/config/site.ts` → `privacy` (legal name and address, data region: "UK (London)", retention period, sharing with Sikh Warrior Project) and set `isDraft: false`.
+- Fill in the privacy notice gaps in `src/config/site.ts` → `privacy` (legal name and address, where data is stored: "Netlify", retention period, sharing with Sikh Warrior Project) and set `isDraft: false`.
 - Add your policy wording in `src/config/site.ts` → `policies` (cancellation, holidays, missed sessions, late joining, refunds).
 Claude can make both edits for you once you send the wording.
+
+## Optional, later: database + admin page
+The code also supports Supabase with a password-protected `/admin` page for statuses and automatic emails (see README). It switches on automatically if `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are set in Netlify. You don't need it to launch.

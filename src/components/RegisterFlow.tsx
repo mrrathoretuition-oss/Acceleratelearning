@@ -11,6 +11,8 @@ type Props = {
   available: boolean;
   /** Demo mode: completes the journey without sending anything to the server. */
   preview?: boolean;
+  /** Save to Netlify Forms instead of the /api/register endpoint. */
+  netlify?: boolean;
   onProgrammeChange: (id: Programme["id"]) => void;
   onClose: () => void;
 };
@@ -52,7 +54,10 @@ function newKey() {
   );
 }
 
-export default function RegisterFlow({ initialProgrammeId, available, preview = false, onProgrammeChange, onClose }: Props) {
+/** Must match the form name in public/__forms.html. */
+const NETLIFY_FORM_NAME = "register-interest";
+
+export default function RegisterFlow({ initialProgrammeId, available, preview = false, netlify = false, onProgrammeChange, onClose }: Props) {
   const [programmeId, setProgrammeId] = useState<Programme["id"] | null>(initialProgrammeId);
   const [step, setStep] = useState(initialProgrammeId ? 0 : -1); // -1 = choose programme
   const [form, setForm] = useState<Form>(emptyForm);
@@ -160,6 +165,51 @@ export default function RegisterFlow({ initialProgrammeId, available, preview = 
       await new Promise((r) => setTimeout(r, 900));
       setReference("PREVIEW");
       setStatus("done");
+      return;
+    }
+    if (netlify && programme) {
+      const ref = submissionKey.current.slice(0, 8).toUpperCase();
+      const list = (v: unknown) => (Array.isArray(v) ? v.join(", ") : String(v ?? ""));
+      const fields: Record<string, string> = {
+        "form-name": NETLIFY_FORM_NAME,
+        reference: ref,
+        programme: `${programme.title} (£${programme.pricePerWeek}/week)`,
+        parentName: form.parentName,
+        parentEmail: form.parentEmail,
+        parentPhone: form.parentPhone,
+        contactMethod: form.contactMethod,
+        studentName: form.studentName,
+        yearGroup: form.yearGroup,
+        workingGrade: form.workingGrade,
+        examBoard: form.examBoard,
+        school: form.school ?? "",
+        supportAreas: list(form.supportAreas),
+        comments: form.comments ?? "",
+        preferredDays: list(form.preferredDays),
+        preferredTimes: list(form.preferredTimes),
+        interestLevel: form.interestLevel,
+        consentOnBehalf: "Yes",
+        consentPrivacy: "Yes",
+        consentMarketing: form.consentMarketing ? "Yes" : "No",
+        website: form.website ?? "",
+      };
+      try {
+        const res = await fetch("/__forms.html", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(fields).toString(),
+        });
+        if (res.ok) {
+          setReference(ref);
+          setStatus("done");
+          return;
+        }
+        setStatus("error");
+        setServerMessage("Something went wrong and your details have not been saved. Please try again in a moment, or book a call with us.");
+      } catch {
+        setStatus("error");
+        setServerMessage("We couldn't reach our server, so your details have not been saved. Please check your connection and try again.");
+      }
       return;
     }
     try {

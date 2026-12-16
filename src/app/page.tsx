@@ -5,5 +5,6 @@ export const dynamic = "force-dynamic";
 
 export default function Home() {
   const store = getStore();
-  return <Prospectus storage={store ? store.kind : null} />;
+  const storage = store ? store.kind : process.env.FORMS_PROVIDER === "netlify" ? "netlify" : null;
+  return <Prospectus storage={storage} />;
 }

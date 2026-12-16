@@ -7,6 +7,9 @@ const securityHeaders = [
 ];
 export default {
   poweredByHeader: false,
+  // Netlify sets NETLIFY=true during its build. When no database is configured,
+  // the register form then saves to Netlify Forms (see public/__forms.html).
+  env: { FORMS_PROVIDER: process.env.NETLIFY === "true" ? "netlify" : "" },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

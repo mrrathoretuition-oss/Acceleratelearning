@@ -27,7 +27,7 @@ No database, keys or passwords are needed.
 - Netlify stores the submissions (on servers that may be outside the UK). Mention Netlify in your privacy notice.
 
 ## Before you share the link with parents
-- Fill in the privacy notice gaps in `src/config/site.ts` → `privacy` (legal name and address, where data is stored: "Netlify", retention period, sharing with Sikh Warrior Project) and set `isDraft: false`.
+- Fill in the privacy notice gaps in `src/config/site.ts` → `privacy` (legal name and address, where data is stored: "Netlify", retention period) and set `isDraft: false`.
 - Add your policy wording in `src/config/site.ts` → `policies` (cancellation, holidays, missed sessions, late joining, refunds).
 Claude can make both edits for you once you send the wording.
 

@@ -1,7 +1,7 @@
 # Accelerate Learning: Specialist Academic Programmes (January–June 2027)
 
 An interactive, mobile-first digital prospectus for parents, with a registration-of-interest flow, email notifications and a protected admin view.
-Delivered by **Accelerate Learning, in collaboration with Sikh Warrior Project.**
+Delivered by **Accelerate Learning.**
 
 ---
 
@@ -36,13 +36,11 @@ Delivered by **Accelerate Learning, in collaboration with Sikh Warrior Project.*
 
 Back/next controls sit in a sticky bottom bar; completed steps can be revisited from the progress bar.
 
-## 3. Branding and partnership
+## 3. Branding
 
 - Accelerate Learning logo used as supplied (white margins trimmed only): `public/brand/accelerate-learning-logo.png`.
 - Colours and fonts taken from Accelerate Learning's existing site (book.accelerate-learning.co.uk): ink `#212A37`, teal `#3FAE9F`, deep teal `#1F7A6F`, amber `#C46A1E`, band `#F1F6F5`; Bricolage Grotesque for headings and Source Sans 3 for text. A blue `#2F6A9C` was added as the A-level Mathematics accent so each programme has its own colour (GCSE teal, A-level Maths blue, Chemistry amber). Tokens are at the top of `src/app/globals.css`.
 - Icons: Lucide (open-source line icons).
-- Accelerate Learning leads everywhere. Sikh Warrior Project appears in the hero ("in collaboration with"), the "Who runs the programmes" panel, the footer and emails.
-- Sikh Warrior Project: official tiger emblem taken unaltered from sikhwarriorproject.com (`public/brand/sikh-warrior-project-logo.png`, 384px, the largest size their site publishes), shown smaller than the Accelerate Learning logo, beside their name. A higher-resolution or vector file from them would be better for print.
 
 ## 4. Technology and architecture
 
@@ -55,7 +53,7 @@ Back/next controls sit in a sticky bottom bar; completed steps can be revisited 
 ```
 src/config/site.ts          names, links, policies, statuses, day/time options
 src/config/programmes.ts    programmes, prices, pathways, registration options
-src/components/             Prospectus, RegisterFlow, BookCallButton, Partnership
+src/components/             Prospectus, RegisterFlow, BookCallButton, Partnership (logo card)
 src/app/api/register/       POST endpoint: validate → save → email → record email outcome
 src/app/admin/              admin page + server actions
 supabase/schema.sql         table, constraints, indexes, RLS
@@ -79,7 +77,7 @@ tests/                      end-to-end and API/admin tests
 | Supabase | Storing registrations | Code ready, project not created |
 | Resend (+ verified sending domain) | Admin alert and parent confirmation emails | Code ready, account not connected |
 | Calendly | Book a Call | Connected: calendly.com/accelerate-learning-info/learn. Shown with a note that parents speak to Sundeep (founder, first-class Master of Chemistry) |
-| Privacy notice | Consent step and footer | Built-in DRAFT notice (`src/components/PrivacyNotice.tsx`, also at `/privacy`). Fill in legal name, data region, retention and partner sharing in `site.privacy`, review, then set `isDraft: false` |
+| Privacy notice | Consent step and footer | Built-in DRAFT notice (`src/components/PrivacyNotice.tsx`, also at `/privacy`). Fill in legal name, data region and retention in `site.privacy`, review, then set `isDraft: false` |
 | Hosting (Vercel suggested) | Public launch | Not deployed |
 | Stripe | Weekly subscriptions after enrolment | Future phase, not built |
 
@@ -92,7 +90,7 @@ tests/                      end-to-end and API/admin tests
    - `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`
    - `RESEND_API_KEY`, `EMAIL_FROM`, `ADMIN_NOTIFICATION_EMAIL`, optional `EMAIL_REPLY_TO`
    - `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET` (`openssl rand -hex 32`)
-4. **Content**: edit `src/config/programmes.ts` (pathways, descriptions, options) and `src/config/site.ts` (partner logo, policy wording). Prices must not change without approval.
+4. **Content**: edit `src/config/programmes.ts` (pathways, descriptions, options) and `src/config/site.ts` (contact details, policy wording). Prices must not change without approval.
 5. **Run locally**: `npm install`, then `npm run dev` → http://localhost:3000. For a demo without Supabase set `STORAGE_DRIVER=file` (saves to `.data/`, local demos only).
 6. **Deploy**: push to GitHub, import into Vercel, add the env vars, deploy.
 
@@ -111,12 +109,13 @@ Run with: `BASE_URL=… CHROME_PATH=… ADMIN_PASSWORD=… npm run test:e2e`
 
 ## 9. Outstanding decisions before launch
 
-1. Sikh Warrior Project sign-off on how their emblem is used (and a vector file if they have one).
 2. Official Accelerate Learning colours and font (if different from those sampled).
-3. Approve the draft privacy notice (legal entity name/address, data storage region, retention period, whether anything is shared with Sikh Warrior Project) and an email sending domain.
+3. Approve the draft privacy notice (legal entity name/address, data storage region, retention period) and an email sending domain.
 4. Policies: cancellation notice, school-holiday payments, missed sessions, joining late, refunds.
 5. Exam boards to map content to; review of the six-month pathway content by the teaching team.
 6. No "Who teaches" section (decided 15 Dec 2026); founder shown beside Book a Call only.
 9. Trustpilot reviews: approved for use (15 Dec 2026).
 7. Domain/sub-domain for the site and who owns the hosting/Supabase/Resend accounts.
 8. Data retention period for registrations that don't proceed (for the privacy notice).
+
+> **21 Dec 2026:** the collaboration with Sikh Warrior Project has ended. All mentions, the logo and partner wording were removed from the site, emails and privacy notice.

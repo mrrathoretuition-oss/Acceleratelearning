@@ -10,7 +10,7 @@ const body = Source_Sans_3({ subsets: ["latin"], weight: ["400", "600", "700"], 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL || "http://localhost:3000"),
   title: `${site.programmeTitle} ${site.period} | ${site.provider.name}`,
-  description: `${site.hero.supporting} ${site.collaborationLine}`,
+  description: site.hero.supporting,
   icons: { icon: site.provider.logo },
   openGraph: {
     title: `${site.provider.name}: ${site.programmeTitle}`,

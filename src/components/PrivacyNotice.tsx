@@ -24,10 +24,6 @@ export default function PrivacyNotice() {
         Accelerate Learning ({ph(p.legalName, "legal entity name and address")}) is responsible for the information you give us
         on this site. Contact us at <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a> or {site.contact.phone}.
       </p>
-      <p>
-        The programmes are delivered by Accelerate Learning in collaboration with Sikh Warrior Project, our community partner.
-        Accelerate Learning handles your registration. {ph(p.partnerSharing, "confirm whether any registration details are shared with Sikh Warrior Project")}
-      </p>
 
       <h2>What we collect</h2>
       <ul>

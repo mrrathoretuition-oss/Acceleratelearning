@@ -116,7 +116,6 @@ main:focus { outline: none; }
 @media (min-width: 1000px) { .hero-inner { grid-template-columns: 1.5fr 1fr; padding-top: 56px; padding-bottom: 72px; gap: 56px; } }
 .hero h1 { color: #fff; max-width: 15ch; }
 .lede { font-size: clamp(1.08rem, 2.6vw, 1.3rem); color: var(--hero-sub); max-width: 46ch; }
-.hero-collab { color: var(--hero-ink); font-size: 1rem; border-left: 3px solid var(--teal); padding-left: 12px; }
 .hero-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .hero-facts li { display: grid; grid-template-columns: 40px 1fr; grid-template-rows: auto auto; column-gap: 14px; align-items: center; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 14px 16px; }
 .hero-facts svg { grid-row: span 2; width: 40px; height: 40px; padding: 8px; border-radius: 10px; background: var(--teal); color: var(--hero); }
@@ -128,20 +127,13 @@ main:focus { outline: none; }
 
 .partnership { display: inline-flex; align-items: center; gap: 16px; background: #fff; border-radius: 16px; padding: 12px 18px; margin-bottom: 1.75rem; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
 .partnership-lead { height: 84px; width: auto; }
-.partnership-with { display: flex; flex-direction: column; gap: 4px; padding-left: 16px; border-left: 1px solid var(--line); }
-.partnership-label { font-size: 0.78rem; color: var(--muted); }
-.partnership-partner-row { display: flex; align-items: center; gap: 10px; }
-.partnership-partner { height: 48px; width: 48px; }
-.partnership-name { font-weight: 700; color: var(--ink); font-size: 1rem; line-height: 1.2; }
-@media (max-width: 420px) { .partnership { gap: 12px; padding: 10px 12px; } .partnership-lead { height: 68px; } .partnership-partner { height: 40px; width: 40px; } .partnership-name { font-size: 0.92rem; } }
+@media (max-width: 420px) { .partnership { padding: 10px 12px; } .partnership-lead { height: 68px; } }
 
 .about-grid { display: grid; gap: 16px; grid-template-columns: minmax(0,1fr); }
-@media (min-width: 760px) { .about-grid { grid-template-columns: 1fr 1fr; gap: 24px; } }
+@media (min-width: 760px) { .about-grid { grid-template-columns: 1fr 1fr; gap: 24px; } .about-grid > :only-child { grid-column: 1 / -1; } }
 .about-card { background: var(--band); border-radius: var(--radius); padding: 24px; }
 .about-card p { margin: 0; }
 .about-icon { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--teal); color: var(--ink); margin-bottom: 12px; }
-.about-card-partner { background: #fff7ea; }
-.about-partner-logo { width: 56px; height: 56px; margin-bottom: 12px; }
 .welcome-programmes { margin: 40px 0; padding: 28px; border-radius: var(--radius); background: var(--ink); color: var(--hero-ink); }
 .welcome-programmes h2 { color: #fff; }
 .welcome-programmes ul { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 12px; grid-template-columns: minmax(0,1fr); }
@@ -449,6 +441,5 @@ main:focus { outline: none; }
 .places-label span { color: var(--muted); font-size: .8rem; }
 .places-track { height: 8px; border-radius: 999px; background: var(--band); overflow: hidden; border: 1px solid var(--line); }
 .places-track span { display: block; height: 100%; border-radius: 999px; background: var(--accent, var(--teal)); }
-.partner-why { margin-top: 10px; font-size: .95rem; }
 /* Keep the buttons clear of Netlify's "Powered by Netlify" badge (bottom-right). Harmless if the badge is turned off. */
 .actionbar.host-badge { padding-bottom: calc(62px + env(safe-area-inset-bottom)); }

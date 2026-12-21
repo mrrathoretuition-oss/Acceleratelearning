@@ -14,17 +14,6 @@ export const site = {
     logoAlt: "Accelerate Learning",
   },
 
-  partner: {
-    name: "Sikh Warrior Project",
-    // Official Sikh Warrior Project logo. Leave null until the official file is
-    // supplied: the name is shown as plain text instead. Never draw a stand-in.
-    logo: "/brand/sikh-warrior-project-logo.png" as string | null, // official emblem from sikhwarriorproject.com, unaltered
-    logoAlt: "Sikh Warrior Project",
-    url: "https://sikhwarriorproject.com" as string | null,
-  },
-
-  collaborationLine: "Accelerate Learning, in collaboration with Sikh Warrior Project.",
-
   programmeTitle: "Specialist Academic Programmes",
   period: "January–June 2027",
 
@@ -80,7 +69,6 @@ export const site = {
     legalName: null as string | null,
     dataLocation: null as string | null,
     retention: null as string | null,
-    partnerSharing: null as string | null,
   },
 
   /**

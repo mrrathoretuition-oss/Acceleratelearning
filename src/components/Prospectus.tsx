@@ -340,7 +340,6 @@ export default function Prospectus({ storage }: Props) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={site.provider.logo} alt={site.provider.logoAlt} className="footer-logo" />
           <div>
-            <p>{site.collaborationLine}</p>
             <p>{site.programmeTitle} · {site.period}</p>
             <p>
               <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a> · <a href={`tel:${site.contact.phoneHref}`}>{site.contact.phone}</a>
@@ -387,7 +386,6 @@ function Welcome({ onStart }: { onStart: () => void }) {
             <p className="kicker kicker-light">{site.programmeTitle} · {site.period}</p>
             <h1>{site.hero.headline}</h1>
             <p className="lede">{site.hero.supporting}</p>
-            <p className="hero-collab">Delivered by Accelerate Learning in collaboration with Sikh Warrior Project.</p>
             <div className="cta-row">
               <button className="btn btn-accent btn-lg" onClick={onStart}>
                 Explore the Programmes <ArrowRight size={18} aria-hidden="true" />
@@ -409,22 +407,7 @@ function Welcome({ onStart }: { onStart: () => void }) {
             <h2 className="h-sm">Who runs the programmes</h2>
             <p>
               <strong>Accelerate Learning</strong> is the academic programme provider. We design and deliver the programmes, and manage
-              teaching, assessment, student progress and enrolment.
-            </p>
-          </div>
-          <div className="about-card about-card-partner">
-            {site.partner.logo && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={site.partner.logo} alt="" className="about-partner-logo" />
-            )}
-            <h2 className="h-sm">Our community partner</h2>
-            <p>
-              <strong>Sikh Warrior Project</strong> is supporting this initiative and helping to connect families with these
-              educational opportunities.
-            </p>
-            <p className="partner-why">
-              We&apos;ve partnered with Sikh Warrior Project to bring specialist tuition to more families in our community.{" "}
-              <strong>Open to all students.</strong>
+              teaching, assessment, student progress and enrolment. <strong>Open to all students.</strong>
             </p>
           </div>
         </div>

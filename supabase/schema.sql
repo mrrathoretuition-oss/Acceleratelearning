@@ -11,7 +11,7 @@ create table if not exists public.registrations (
 
   programme_id text not null check (programme_id in ('gcse-maths','alevel-maths','alevel-chemistry')),
   programme_title text not null,
-  price_per_week integer not null,
+  price_per_week integer, -- null when the programme has no published price
 
   parent_name text not null,
   parent_email text not null,

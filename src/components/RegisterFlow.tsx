@@ -1,9 +1,10 @@
 "use client";
 
 import { cloneElement, useEffect, useMemo, useRef, useState } from "react";
-import { getProgramme, programmes, type Programme } from "@/config/programmes";
+import { getProgramme, priceText, programmes, type Programme } from "@/config/programmes";
 import { interestLevels, site, teachingDays, teachingTimes } from "@/config/site";
 import PrivacyLink from "./PrivacyLink";
+import { getUtms } from "@/lib/tracking";
 import { registrationSchema, stepFields, type RegistrationInput } from "@/lib/registration-schema";
 
 type Props = {
@@ -173,7 +174,7 @@ export default function RegisterFlow({ initialProgrammeId, available, preview = 
       const fields: Record<string, string> = {
         "form-name": NETLIFY_FORM_NAME,
         reference: ref,
-        programme: `${programme.title} (£${programme.pricePerWeek}/week)`,
+        programme: programme.pricePerWeek == null ? programme.title : `${programme.title} (£${programme.pricePerWeek}/week)`,
         parentName: form.parentName,
         parentEmail: form.parentEmail,
         parentPhone: form.parentPhone,
@@ -192,6 +193,7 @@ export default function RegisterFlow({ initialProgrammeId, available, preview = 
         consentPrivacy: "Yes",
         consentMarketing: form.consentMarketing ? "Yes" : "No",
         website: form.website ?? "",
+        source: Object.entries(getUtms()).map(([k, v]) => `${k}=${v}`).join("&"),
       };
       try {
         const res = await fetch("/__forms.html", {
@@ -272,7 +274,7 @@ export default function RegisterFlow({ initialProgrammeId, available, preview = 
             <p>Thank you for your interest in Accelerate Learning&apos;s Specialist Academic Programmes.</p>
             <div className="summary">
               <p><strong>{programme.title}</strong></p>
-              <p>{site.period} · £{programme.pricePerWeek} per week</p>
+              <p>{site.period} · {priceText(programme)}</p>
               {reference && <p className="ref">{preview ? "Preview only: nothing was saved or sent." : `Reference: ${reference}`}</p>}
             </div>
             <p>
@@ -330,7 +332,7 @@ export default function RegisterFlow({ initialProgrammeId, available, preview = 
                     {programmes.map((p) => (
                       <button type="button" key={p.id} className="choice" onClick={() => pickProgramme(p.id)}>
                         <span><strong>{p.subject}</strong> {p.level}</span>
-                        <span>£{p.pricePerWeek} per week</span>
+                        <span>{priceText(p)}</span>
                       </button>
                     ))}
                   </div>
@@ -418,7 +420,7 @@ export default function RegisterFlow({ initialProgrammeId, available, preview = 
                     <p><strong>{programme.title}</strong></p>
                     <ul>
                       <li>{site.period}</li>
-                      <li>£{programme.pricePerWeek} per week</li>
+                      <li>{priceText(programme)}</li>
                       <li>Live online teaching</li>
                       <li>Maximum {programme.maxGroupSize} students per group</li>
                     </ul>

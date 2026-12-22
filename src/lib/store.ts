@@ -12,7 +12,7 @@ export type StoredRegistration = {
   submission_key: string;
   programme_id: string;
   programme_title: string;
-  price_per_week: number;
+  price_per_week: number | null;
   parent_name: string;
   parent_email: string;
   parent_phone: string;

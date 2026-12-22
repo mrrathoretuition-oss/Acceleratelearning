@@ -40,7 +40,7 @@ export async function POST(request: Request) {
       submission_key: d.submissionKey,
       programme_id: programme.id,
       programme_title: programme.title,
-      price_per_week: programme.pricePerWeek,
+      price_per_week: programme.pricePerWeek, // null when no price is published
       parent_name: d.parentName,
       parent_email: d.parentEmail.toLowerCase(),
       parent_phone: d.parentPhone,

@@ -18,9 +18,10 @@ export const site = {
   period: "January–June 2027",
 
   hero: {
-    headline: "Helping students reach their academic potential.",
+    // Homepage features A-Level Chemistry (Sundeep's brief, 22 Dec 2026).
+    headline: "Helping A-Level Chemistry Students Reach A/A* Potential",
     supporting:
-      "Specialist academic programmes designed to develop subject knowledge, strengthen understanding and build examination confidence.",
+      "Specialist A-Level Chemistry teaching for AQA and OCR A students. Build subject understanding, strengthen exam technique and develop confidence.",
   },
 
   // Public contact details shown to parents.
@@ -36,9 +37,10 @@ export const site = {
     name: "Sundeep",
     role: "Founder, Accelerate Learning",
     photo: "/brand/founder-sundeep.jpg" as string | null, // from book.accelerate-learning.co.uk
-    /** Real photo of Sundeep teaching (supplied by Sundeep, 16 Dec 2026). Set to null to hide. */
-    teachingPhoto: "/brand/founder-teaching.jpg" as string | null,
-    teachingCaption: "Sundeep teaching an A-level Chemistry session",
+    /** Real, unedited photo of Sundeep presenting (supplied by Sundeep). It is from a talk, not a lesson: never caption it as a Chemistry lesson. */
+    teachingPhoto: "/brand/founder-presenting.jpg" as string | null,
+    teachingPhotoWebp: "/brand/founder-presenting.webp" as string | null,
+    teachingCaption: "Sundeep presenting to a live audience",
     // Wording supplied by Sundeep (15 Dec 2026).
     credentials: [
       "First-class Master's in Chemistry with Mathematics",
@@ -53,6 +55,16 @@ export const site = {
     { label: "Instagram", handle: "@acceleratelearning_", url: "https://www.instagram.com/acceleratelearning_/" },
     { label: "TikTok", handle: "@acceleratelearning", url: "https://www.tiktok.com/@acceleratelearning" },
   ],
+
+  /**
+   * Advertising and analytics. Leave empty until you have real IDs: add them
+   * in Netlify → Environment variables, then redeploy. Scripts only load after
+   * a visitor accepts cookies.
+   */
+  tracking: {
+    ga4Id: process.env.NEXT_PUBLIC_GA4_ID || "", // e.g. G-XXXXXXXXXX
+    metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID || "", // numeric Pixel ID
+  },
 
   links: {
     // Calendly (or other) booking page. null = not yet configured.

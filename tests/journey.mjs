@@ -10,19 +10,26 @@ const check = (ok, msg) => { console.log(ok ? "PASS" : "FAIL", msg); if (!ok) fa
 const pill = (page, t) => page.locator(".pill", { hasText: new RegExp("^" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$") }).click();
 
 async function run(name, viewport) {
-  const page = await (await browser.newContext({ viewport })).newPage();
+  const ctx = await browser.newContext({ viewport });
+  // Stand in for Calendly's widget script (not reachable in test environments): buttons then use the plain link.
+  await ctx.route("https://assets.calendly.com/**", (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: "" }));
+  const page = await ctx.newPage();
   page.on("console", (m) => m.type() === "error" && errors.push(`${name}: ${m.text()}`));
   page.on("pageerror", (e) => errors.push(`${name}: ${e.message}`));
   await page.goto(base, { waitUntil: "networkidle" });
   check(await page.locator(".step").nth(3).isDisabled(), `${name}: later steps locked until a programme is chosen`);
-  await page.locator(".hero").getByRole("button", { name: /Explore the Programmes/ }).click();
+  check((await page.locator(".hero h1").textContent()) === "Helping A-Level Chemistry Students Reach A/A* Potential", `${name}: homepage hero features Chemistry`);
+  check(/calendly\.com/.test(await page.locator(".hero a[data-cta=consultation]").getAttribute("href")), `${name}: hero consultation button goes to Calendly`);
+  check((await page.locator(".hero a[href='/a-level-chemistry']").count()) === 1, `${name}: hero links to Chemistry page`);
+  await page.locator(".hero").getByRole("button", { name: /See all programmes/ }).click();
   await page.locator(".stage-card").nth(0).click();
   check((await page.locator(".prog-card .prog-subject").allTextContents()).join() === "GCSE Mathematics", `${name}: GCSE shows only GCSE Maths`);
   await page.locator(".step").nth(1).click();
   await page.locator(".stage-card").nth(1).click();
   check((await page.locator(".prog-card .prog-subject").allTextContents()).join() === "A-level Mathematics,A-level Chemistry", `${name}: A-level shows A-level programmes`);
   await page.locator(".prog-card").nth(1).getByRole("button").click();
-  check(await page.locator(".register-panel .btn-accent").isVisible(), `${name}: Register visible on programme overview`);
+  check(/calendly\.com/.test(await page.locator(".register-panel a[data-cta=consultation]").getAttribute("href")), `${name}: Chemistry overview leads with consultation`);
+  check(!(await page.locator(".register-panel").innerText()).includes("£"), `${name}: no Chemistry price shown`);
   check((await page.locator(".review").count()) > 0, `${name}: Chemistry reviews shown`);
   await page.screenshot({ path: `${out}/${name}-overview.jpg`, type: "jpeg", quality: 70 });
   await page.locator(".actionbar .btn-primary").click();
@@ -30,9 +37,11 @@ async function run(name, viewport) {
   check(await page.locator(".tl-item.is-open .tl-month").textContent() === "April", `${name}: pathway month expands`);
   await page.locator(".actionbar .btn-primary").click();
   await page.locator(".actionbar .btn-primary").click();
-  check((await page.locator(".price-amount strong").textContent()) === "£22", `${name}: Chemistry price £22`);
+  check((await page.locator(".price-amount strong").textContent()) === "Fees discussed at your free consultation", `${name}: Chemistry fees not shown`);
+  check(/calendly\.com/.test(await page.locator(".actionbar-register").getAttribute("href")), `${name}: Chemistry action bar books consultation`);
 
-  await page.locator(".actionbar-register").click();
+  await page.locator(".step").nth(3).click();
+  await page.locator(".register-panel").getByRole("button", { name: "Register your interest" }).click();
   await page.waitForSelector(".modal");
   check((await page.locator(".selected-prog span").textContent()) === "A-level Chemistry A/A* Programme", `${name}: programme pre-filled`);
   await page.locator(".modal").getByRole("button", { name: "Continue" }).click();

@@ -6,7 +6,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test:e2e": "mkdir -p tests/screenshots && node tests/journey.mjs && node tests/api.mjs"
+    "test:e2e": "mkdir -p tests/screenshots && node tests/journey.mjs && node tests/api.mjs && node tests/landing.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.92.0",

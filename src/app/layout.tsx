@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Source_Sans_3 } from "next/font/google";
 import { site } from "@/config/site";
+import SiteScripts from "@/components/SiteScripts";
 import "./globals.css";
 
 // Brand fonts as used on book.accelerate-learning.co.uk.
@@ -9,13 +10,15 @@ const body = Source_Sans_3({ subsets: ["latin"], weight: ["400", "600", "700"], 
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL || "http://localhost:3000"),
-  title: `${site.programmeTitle} ${site.period} | ${site.provider.name}`,
-  description: site.hero.supporting,
+  title: "A-Level Chemistry A/A* Programme (AQA & OCR A) | Accelerate Learning",
+  description:
+    "Specialist A-Level Chemistry teaching for AQA and OCR A students, plus GCSE and A-level Mathematics programmes. Live online, small groups, January–June 2027. Book a free consultation.",
   icons: { icon: site.provider.logo },
   openGraph: {
-    title: `${site.provider.name}: ${site.programmeTitle}`,
-    description: site.hero.headline,
-    images: [site.provider.logo],
+    type: "website",
+    title: "Accelerate Learning: Specialist Academic Programmes",
+    description: "Helping A-Level Chemistry students reach A/A* potential. Book a free consultation with founder Sundeep.",
+    images: [{ url: "/brand/founder-presenting.jpg", width: 890, height: 900, alt: "Sundeep, founder of Accelerate Learning" }],
   },
 };
 
@@ -24,7 +27,10 @@ export const viewport: Viewport = { themeColor: "#212A37", width: "device-width"
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-GB" className={`${display.variable} ${body.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <SiteScripts />
+      </body>
     </html>
   );
 }

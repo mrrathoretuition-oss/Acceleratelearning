@@ -1,2 +1,3 @@
 User-agent: *
 Disallow: /admin
+Sitemap: https://acceleratelearning-programme.netlify.app/sitemap.xml

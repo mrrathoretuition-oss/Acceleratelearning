@@ -33,3 +33,19 @@ Claude can make both edits for you once you send the wording.
 
 ## Optional, later: database + admin page
 The code also supports Supabase with a password-protected `/admin` page for statuses and automatic emails (see README). It switches on automatically if `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are set in Netlify. You don't need it to launch.
+
+## A-level Chemistry landing page and ad tracking (added 22 Dec 2026)
+
+- New page: `/a-level-chemistry`. Every main Chemistry button opens the Calendly consultation booking
+  (`site.links.bookingUrl`). If Calendly's pop-up can't load, the button opens Calendly in a new tab.
+- A booking is only counted when Calendly itself reports a completed booking (`calendly.event_scheduled`
+  from calendly.com). Button clicks are tracked separately as `consultation_cta_click`.
+- UTM tags from ad links (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`) are kept for the
+  visit, passed to Calendly, and saved with "Register your interest" form entries (field `source`).
+- Google Analytics 4 and the Meta Pixel are optional. In Netlify: Site configuration → Environment variables, add
+  `NEXT_PUBLIC_GA4_ID` (e.g. `G-XXXXXXX`) and/or `NEXT_PUBLIC_META_PIXEL_ID`, then trigger a redeploy. They load only
+  after the visitor clicks Accept on the cookie banner. With no IDs set, no banner and no tracking scripts appear.
+- Events: `landing_page_view` (Pixel `ViewContent`), `consultation_cta_click`, `consultation_booked` (Pixel `Schedule`).
+  In GA4, mark `consultation_booked` as a key event. In Meta Events Manager, use `Schedule` as the conversion.
+- Chemistry has no published price (`pricePerWeek: null` in `src/config/programmes.ts`). When a price is decided,
+  set the number there and every page updates.

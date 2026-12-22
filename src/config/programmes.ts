@@ -30,7 +30,8 @@ export type Programme = {
   level: string;
   title: string;
   shortTitle: string;
-  pricePerWeek: number; // GBP, whole pounds
+  /** GBP per week, whole pounds. null = not yet published: no price is shown and fees are discussed at the consultation. */
+  pricePerWeek: number | null;
   /** Share of places already filled, 0–100, as given by Sundeep. null hides the bar. Keep this accurate. */
   placesFilledPercent: number | null;
   duration: string;
@@ -450,11 +451,12 @@ export const programmes: Programme[] = [
     level: "A/A* Programme",
     title: "A-level Chemistry A/A* Programme",
     shortTitle: "A-level Chemistry",
-    pricePerWeek: 22,
+    // Price not yet decided (Sundeep, 22 Dec 2026). Do not show a price.
+    pricePerWeek: null,
     placesFilledPercent: 40,
     duration: "January–June 2027",
     delivery: "Live online teaching",
-    frequency: "One scheduled session per week",
+    frequency: "One 60-minute live online lesson per week",
     maxGroupSize: 8,
     summary:
       "A specialist A-level Chemistry programme for ambitious students aspiring to achieve A/A* grades.",
@@ -463,6 +465,7 @@ export const programmes: Programme[] = [
     positioning: [
       "The programme develops subject understanding, chemical reasoning, quantitative skills and the ability to construct high-quality examination responses.",
       "Content is pitched to each group's stage of the course, so Year 12 and Year 13 students work at the right level.",
+      "Supports AQA and OCR A A-level Chemistry. Students work to their own specification's content and question styles.",
     ],
     subjectAreas: [
       "Atomic structure",
@@ -618,7 +621,7 @@ export const programmes: Programme[] = [
     registration: {
       yearGroups: ["Year 12", "Year 13", "Other"],
       workingGrades: ["A*", "A", "B", "C", "D or below", notSure],
-      examBoards: ["AQA", "OCR A", "OCR B (Salters)", "Pearson Edexcel", "Other", notSure],
+      examBoards: ["AQA", "OCR A", notSure], // Supported boards confirmed by Sundeep (22 Dec 2026)
       supportAreas: [
         "Physical Chemistry",
         "Organic Chemistry",
@@ -632,6 +635,10 @@ export const programmes: Programme[] = [
     stripePriceId: null,
   },
 ];
+
+/** "£22 per week", or the agreed wording when no price is published. */
+export const priceText = (p: Programme) =>
+  p.pricePerWeek == null ? "Fees discussed at your free consultation" : `£${p.pricePerWeek} per week`;
 
 export const programmeIds = programmes.map((p) => p.id) as [Programme["id"], ...Programme["id"][]];
 

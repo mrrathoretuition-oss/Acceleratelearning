@@ -7,6 +7,7 @@ import {
   CalendarDays,
   ClipboardCheck,
   FileText,
+  FlaskConical,
   GraduationCap,
   LineChart,
   Mail,
@@ -19,10 +20,13 @@ import {
   Video,
   type LucideIcon,
 } from "lucide-react";
-import { pathwayDisclaimer, programmes, stages, type Programme, type Stage } from "@/config/programmes";
+import { getProgramme, pathwayDisclaimer, priceText, programmes, stages, type Programme, type Stage } from "@/config/programmes";
 import { site } from "@/config/site";
 import { generalReviews, reviewsFor } from "@/config/reviews";
+import Link from "next/link";
 import RegisterFlow from "./RegisterFlow";
+import ConsultButton from "./ConsultButton";
+import CookieSettingsLink from "./CookieSettingsLink";
 import BookCallButton from "./BookCallButton";
 import Partnership from "./Partnership";
 import Reviews from "./Reviews";
@@ -44,6 +48,8 @@ export default function Prospectus({ storage }: Props) {
   const first = useRef(true);
 
   const programme = programmeId ? programmes.find((p) => p.id === programmeId)! : null;
+  // A-level Chemistry leads with the free consultation (Sundeep's brief, 22 Dec 2026).
+  const consultFirst = programme?.id === "alevel-chemistry";
   const stageProgrammes = programmes.filter((p) => p.stage === stage);
 
   useEffect(() => {
@@ -107,7 +113,10 @@ export default function Prospectus({ storage }: Props) {
               })}
             </ol>
           </nav>
-          {programme && (
+          {programme && consultFirst && (
+            <ConsultButton location="wizard-topbar" label="Book free consultation" className="btn btn-accent btn-sm topbar-cta" icon={false} />
+          )}
+          {programme && !consultFirst && (
             <button className="btn btn-accent btn-sm topbar-cta" onClick={() => setRegisterOpen(true)}>
               Register Your Interest
             </button>
@@ -203,15 +212,29 @@ export default function Prospectus({ storage }: Props) {
                 <ul className="chips">{programme.subjectAreas.map((a) => <li key={a}>{a}</li>)}</ul>
               </div>
               <aside className="register-panel">
-                <p className="register-price"><strong>£{programme.pricePerWeek}</strong> per week</p>
+                <PriceLine p={programme} />
                 <Facts p={programme} />
                 <PlacesBar p={programme} />
-                <p className="choice-label">Two ways to take the next step:</p>
-                <button className="btn btn-accent btn-block btn-lg" onClick={() => setRegisterOpen(true)}>
-                  Register Your Interest
-                </button>
-                <BookCallButton className="btn btn-primary btn-block btn-lg" />
-                <p className="small-print">Registering takes about three minutes and needs no payment. A call is a short chat with Sundeep. Places are confirmed after an initial conversation and assessment.</p>
+                {consultFirst ? (
+                  <>
+                    <ConsultButton location="wizard-overview" className="btn btn-accent btn-block btn-lg" />
+                    <Link className="btn btn-outline btn-block btn-lg" href="/a-level-chemistry">Read the full Chemistry page</Link>
+                    <p className="small-print">
+                      A free conversation with Sundeep about your child&apos;s Chemistry, exam board, timetable and fees. Booking doesn&apos;t
+                      guarantee a place. Prefer a form?{" "}
+                      <button className="linkish" onClick={() => setRegisterOpen(true)}>Register your interest</button>
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p className="choice-label">Two ways to take the next step:</p>
+                    <button className="btn btn-accent btn-block btn-lg" onClick={() => setRegisterOpen(true)}>
+                      Register Your Interest
+                    </button>
+                    <BookCallButton className="btn btn-primary btn-block btn-lg" location="wizard-overview" />
+                    <p className="small-print">Registering takes about three minutes and needs no payment. A call is a short chat with Sundeep. Places are confirmed after an initial conversation and assessment.</p>
+                  </>
+                )}
               </aside>
             </div>
             {programme.id === "alevel-chemistry" && <TeachingPhoto />}
@@ -248,27 +271,55 @@ export default function Prospectus({ storage }: Props) {
         {screen === 6 && programme && (
           <>
             <section className="wrap pad">
-              <Heading step={7} title="Pricing and next steps" lede="One weekly price covers the full programme experience, from the baseline assessment to the final review." />
+              <Heading
+                step={7}
+                title={programme.pricePerWeek == null ? "Fees and next steps" : "Pricing and next steps"}
+                lede={programme.pricePerWeek == null
+                  ? "Fees for this programme are discussed during your free consultation with Sundeep."
+                  : "One weekly price covers the full programme experience, from the baseline assessment to the final review."}
+              />
               <div className="price-layout">
                 <div className="card price-card">
                   <p className="price-name">{programme.subject}<span>{programme.level}</span></p>
-                  <p className="price-amount"><strong>£{programme.pricePerWeek}</strong><span>per week</span></p>
+                  {programme.pricePerWeek == null ? (
+                    <p className="price-amount price-amount-tbc"><strong>{priceText(programme)}</strong></p>
+                  ) : (
+                    <p className="price-amount"><strong>£{programme.pricePerWeek}</strong><span>per week</span></p>
+                  )}
                   <ul className="ticks">
                     <li>{site.period}</li>
                     <li>{programme.frequency}, live online</li>
                     <li>Maximum {programme.maxGroupSize} students per group</li>
                     <li>Baseline assessment, progress updates and final review</li>
                   </ul>
-                  <button className="btn btn-accent btn-block btn-lg" onClick={() => setRegisterOpen(true)}>Register Your Interest</button>
+                  {consultFirst ? (
+                    <ConsultButton location="wizard-pricing" className="btn btn-accent btn-block btn-lg" />
+                  ) : (
+                    <button className="btn btn-accent btn-block btn-lg" onClick={() => setRegisterOpen(true)}>Register Your Interest</button>
+                  )}
                 </div>
                 <div>
-                  <h2 className="h-sm">How payment works</h2>
-                  <ul className="ticks">
-                    <li>The programme runs from January to June 2027.</li>
-                    <li>Payment is through a weekly rolling subscription.</li>
-                    <li>The weekly amount is how you pay for the structured six-month programme, not a one-off lesson.</li>
-                    <li>No payment is taken when you register your interest. Payment only begins once a place is confirmed.</li>
-                  </ul>
+                  {programme.pricePerWeek == null ? (
+                    <>
+                      <h2 className="h-sm">Fees</h2>
+                      <ul className="ticks">
+                        <li>The programme runs from January to June 2027.</li>
+                        <li>Fees for this programme haven&apos;t been published yet.</li>
+                        <li>Sundeep explains fees, timetable and group availability at your free consultation.</li>
+                        <li>No payment is needed to book a consultation.</li>
+                      </ul>
+                    </>
+                  ) : (
+                    <>
+                      <h2 className="h-sm">How payment works</h2>
+                      <ul className="ticks">
+                        <li>The programme runs from January to June 2027.</li>
+                        <li>Payment is through a weekly rolling subscription.</li>
+                        <li>The weekly amount is how you pay for the structured six-month programme, not a one-off lesson.</li>
+                        <li>No payment is taken when you register your interest. Payment only begins once a place is confirmed.</li>
+                      </ul>
+                    </>
+                  )}
                   <h2 className="h-sm">Programme terms</h2>
                   <ul className="policy-list">
                     {site.policies.map((pol) => (
@@ -283,13 +334,27 @@ export default function Prospectus({ storage }: Props) {
             </section>
             <section className="band-dark">
               <div className="wrap pad">
-                <h2>What happens after you register</h2>
-                <ol className="journey">
-                  <li><strong>We review your registration</strong><span>and contact you to talk about your child&apos;s starting point and goals.</span></li>
-                  <li><strong>Baseline assessment</strong><span>where appropriate, to understand where your child is now.</span></li>
-                  <li><strong>Group and timetable confirmed</strong><span>based on suitability and the teaching groups available.</span></li>
-                  <li><strong>Enrolment confirmed</strong><span>and you set up the weekly subscription. Your child then begins the programme.</span></li>
-                </ol>
+                {consultFirst ? (
+                  <>
+                    <h2>What happens next</h2>
+                    <ol className="journey">
+                      <li><strong>Book a free consultation</strong><span>with Sundeep, at a time that suits you.</span></li>
+                      <li><strong>Talk through your child&apos;s Chemistry</strong><span>their current position, exam board (AQA or OCR A) and goals.</span></li>
+                      <li><strong>Timetable, group availability and fees</strong><span>explained, and whether the programme is suitable.</span></li>
+                      <li><strong>Enrol if we both agree</strong><span>Booking a consultation doesn&apos;t guarantee a place.</span></li>
+                    </ol>
+                  </>
+                ) : (
+                  <>
+                  <h2>What happens after you register</h2>
+                  <ol className="journey">
+                    <li><strong>We review your registration</strong><span>and contact you to talk about your child&apos;s starting point and goals.</span></li>
+                    <li><strong>Baseline assessment</strong><span>where appropriate, to understand where your child is now.</span></li>
+                    <li><strong>Group and timetable confirmed</strong><span>based on suitability and the teaching groups available.</span></li>
+                    <li><strong>Enrolment confirmed</strong><span>and you set up the weekly subscription. Your child then begins the programme.</span></li>
+                  </ol>
+                  </>
+                )}
                 <div className="choice-grid">
                   <div className="choice-card">
                     <span className="choice-icon" aria-hidden="true"><ClipboardCheck /></span>
@@ -321,7 +386,10 @@ export default function Prospectus({ storage }: Props) {
             <button className="btn btn-outline btn-icon" onClick={() => goTo(screen - 1)} aria-label="Back">
               <ArrowLeft size={20} aria-hidden="true" />
             </button>
-            {programme && screen >= 3 && (
+            {programme && screen >= 3 && consultFirst && (
+              <ConsultButton location="wizard-actionbar" label="Book free consultation" className="btn btn-accent actionbar-register" icon={false} />
+            )}
+            {programme && screen >= 3 && !consultFirst && (
               <button className="btn btn-accent actionbar-register" onClick={() => setRegisterOpen(true)}>
                 Register Your Interest
               </button>
@@ -352,7 +420,8 @@ export default function Prospectus({ storage }: Props) {
               ))}
             </p>
             <p>
-              <PrivacyLink />
+              <Link href="/a-level-chemistry">A-level Chemistry</Link> · <PrivacyLink />
+              <CookieSettingsLink />
             </p>
           </div>
         </div>
@@ -383,24 +452,31 @@ function Welcome({ onStart }: { onStart: () => void }) {
         <div className="wrap hero-inner">
           <div className="hero-copy">
             <Partnership />
-            <p className="kicker kicker-light">{site.programmeTitle} · {site.period}</p>
+            <p className="kicker kicker-light">Featured: A-Level Chemistry A/A* Programme · {site.period}</p>
             <h1>{site.hero.headline}</h1>
             <p className="lede">{site.hero.supporting}</p>
             <div className="cta-row">
-              <button className="btn btn-accent btn-lg" onClick={onStart}>
-                Explore the Programmes <ArrowRight size={18} aria-hidden="true" />
-              </button>
-              <a className="btn btn-ghost-light btn-lg" href="#speak">Speak to Us</a>
+              <ConsultButton location="home-hero" className="btn btn-accent btn-lg" />
+              <Link className="btn btn-ghost-light btn-lg" href="/a-level-chemistry">
+                Explore A-level Chemistry <ArrowRight size={18} aria-hidden="true" />
+              </Link>
             </div>
+            <p className="hero-more">
+              Also offering GCSE Mathematics and A-level Mathematics.{" "}
+              <button className="linkish linkish-light" onClick={onStart}>See all programmes</button>
+            </p>
           </div>
-          <ul className="hero-facts" aria-label="Programme at a glance">
-            <li><CalendarDays aria-hidden="true" /><strong>6 months</strong><span>January–June 2027</span></li>
-            <li><Video aria-hidden="true" /><strong>Live online</strong><span>One session a week</span></li>
+          <ul className="hero-facts" aria-label="A-Level Chemistry at a glance">
+            <li><CalendarDays aria-hidden="true" /><strong>January–June 2027</strong><span>Six-month programme</span></li>
+            <li><Video aria-hidden="true" /><strong>Weekly live online</strong><span>60-minute Chemistry lessons</span></li>
             <li><Users aria-hidden="true" /><strong>Up to 8</strong><span>students per group</span></li>
+            <li><FlaskConical aria-hidden="true" /><strong>Specialist Chemistry</strong><span>AQA and OCR A</span></li>
+            <li><GraduationCap aria-hidden="true" /><strong>Founder-led</strong><span>Academic support from Sundeep</span></li>
           </ul>
         </div>
       </section>
       <section className="wrap pad about">
+        <FeaturedChemistry />
         <div className="about-grid">
           <div className="about-card">
             <span className="about-icon" aria-hidden="true"><GraduationCap /></span>
@@ -448,6 +524,33 @@ function Welcome({ onStart }: { onStart: () => void }) {
         </div>
       </section>
     </>
+  );
+}
+
+function FeaturedChemistry() {
+  const chem = getProgramme("alevel-chemistry")!;
+  return (
+    <div className="featured" style={{ "--accent": chem.accent, "--accent-ink": chem.accentInk } as React.CSSProperties}>
+      <div className="featured-copy">
+        <p className="featured-kicker"><FlaskConical size={16} aria-hidden="true" /> Featured programme</p>
+        <h2>{chem.title}</h2>
+        <p>{chem.summary} For students studying <strong>AQA</strong> or <strong>OCR A</strong>.</p>
+        <ul className="ticks">
+          <li>{chem.frequency}</li>
+          <li>Maximum {chem.maxGroupSize} students per group</li>
+          <li>{site.period}</li>
+          <li>{priceText(chem)}</li>
+        </ul>
+      </div>
+      <div className="featured-actions">
+        <PlacesBar p={chem} />
+        <ConsultButton location="home-featured" className="btn btn-accent btn-lg btn-block" />
+        <Link className="btn btn-outline btn-lg btn-block" href="/a-level-chemistry">
+          Explore A-level Chemistry <ArrowRight size={18} aria-hidden="true" />
+        </Link>
+        <p className="small-print">Free, with Sundeep. Booking a consultation doesn&apos;t guarantee a place.</p>
+      </div>
+    </div>
   );
 }
 
@@ -517,6 +620,11 @@ function PlacesBar({ p }: { p: Programme }) {
       </div>
     </div>
   );
+}
+
+function PriceLine({ p }: { p: Programme }) {
+  if (p.pricePerWeek == null) return <p className="register-price register-price-tbc"><strong>{priceText(p)}</strong></p>;
+  return <p className="register-price"><strong>£{p.pricePerWeek}</strong> per week</p>;
 }
 
 function Facts({ p }: { p: Programme }) {

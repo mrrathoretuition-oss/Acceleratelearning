@@ -46,7 +46,7 @@ export function parentConfirmationEmail(r: StoredRegistration) {
 <p style="font-size:15px;line-height:1.6">Dear ${esc(firstName)},</p>
 <p style="font-size:15px;line-height:1.6">Thank you for registering your interest in Accelerate Learning's Specialist Academic Programmes on behalf of ${esc(r.student_name)}.</p>
 <table role="presentation" style="width:100%;background:${BRAND.bg};border-radius:8px;padding:12px;margin:8px 0 16px">
-${row("Programme", r.programme_title)}${row("Dates", site.period)}${row("Weekly price", `£${r.price_per_week} per week`)}
+${row("Programme", r.programme_title)}${row("Dates", site.period)}${row("Weekly price", r.price_per_week == null ? "To be discussed at the consultation" : `£${r.price_per_week} per week`)}
 </table>
 <h2 style="font-size:16px;margin:16px 0 8px">What happens next</h2>
 <p style="font-size:15px;line-height:1.6">We will review your registration and contact you by ${esc(r.contact_method.toLowerCase())} to discuss your child's academic starting point, programme suitability and available teaching groups.</p>

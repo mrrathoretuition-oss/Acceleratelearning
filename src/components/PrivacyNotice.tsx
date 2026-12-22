@@ -42,9 +42,17 @@ export default function PrivacyNotice() {
 
       <h2>Who can see it</h2>
       <p>
-        Only Accelerate Learning staff who manage registrations. We use trusted service providers to run the site: secure database
-        hosting (Supabase, {ph(p.dataLocation, "data storage region")}) and email delivery (Resend). If you book a call, Calendly
-        handles that booking under its own privacy policy. We do not sell your information.
+        Only Accelerate Learning staff who manage registrations. We use trusted service providers to run the site: website hosting
+        and form handling (Netlify, {ph(p.dataLocation, "data storage region")}). If you book a consultation, Calendly handles that
+        booking under its own privacy policy. We do not sell your information.
+      </p>
+
+      <h2>Cookies and measurement</h2>
+      <p>
+        With your permission only, we use Google Analytics and the Meta Pixel to understand how visitors use the site and how well
+        our adverts work, for example whether someone booked a consultation after visiting. We don&apos;t send your name, email or
+        child&apos;s details to them. If you don&apos;t accept, these tools are not loaded. The Calendly booking pop-up is provided by
+        Calendly to let you book a consultation.
       </p>
 
       <h2>How long we keep it</h2>
